@@ -1,0 +1,40 @@
+/* =======================================
+   06 — CLIP-PATH REVEAL
+========================================== */
+
+.clip-reveal {
+    clip-path: inset(0 100% 0 0);
+    animation: clip-wipe linear both;
+    animation-timeline: view(block);
+    animation-range: entry 15% cover 55%;
+}
+
+@keyframes clip-wipe {
+    to {
+        clip-path: inset(0 0% 0 0);
+    }
+}
+
+.clip-reveal-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    clip-path: inset(0 100% 0 0);
+    animation: clip-wipe linear both;
+    animation-timeline: view(block);
+    animation-range: entry 15% cover 55%;
+}
+
+.clip-big-text {
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin: 48px 0;
+    clip-path: inset(0 100% 0 0);
+    animation: clip-wipe linear both;
+    animation-timeline: view(block);
+    animation-range: entry 15% cover 60%;
+}

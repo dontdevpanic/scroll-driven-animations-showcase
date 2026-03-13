@@ -1,0 +1,126 @@
+/* =======================================
+   08 — STACKING CARDS
+========================================== */
+
+#stacking-cards {
+    --numcards: 4;
+    list-style: none;
+    display: grid;
+    grid-template-rows: repeat(var(--numcards), 1fr);
+    gap: 1.5rem;
+
+    /* named timeline - die ganze Liste scrollt den View */
+    view-timeline-name: --cards-element-scrolls-in-body;
+    view-timeline-axis: block;
+}
+
+/* jede Karte braucht --index (gesetzt per inline style) */
+.stacking-card {
+    --index0: calc(var(--index) - 1);
+    --reverse-index: calc(var(--numcards) - var(--index0));
+    --reverse-index0: calc(var(--reverse-index) - 1);
+
+    position: sticky;
+    top: 100px;
+    /* unterhalb nav */
+}
+
+.stacking-card__inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    min-height: 340px;
+
+    /* jede Karte liegt etwas höher als die davor */
+    transform-origin: 50% 0%;
+
+    --start-range: calc(var(--index0) / var(--numcards) * 100%);
+    --end-range: calc(var(--index) / var(--numcards) * 100%);
+
+    animation: card-scale linear forwards;
+    animation-timeline: --cards-element-scrolls-in-body;
+    animation-range: exit-crossing var(--start-range) exit-crossing var(--end-range);
+}
+
+@keyframes card-scale {
+    to {
+        transform: scale(calc(1.05 - calc(0.05 * var(--reverse-index))));
+    }
+}
+
+/* ==== card content ==== */
+.stacking-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stacking-card__tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.stacking-card__title {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+}
+
+.stacking-card__body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.stacking-card__visual {
+    border-radius: 10px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 48px;
+    color: var(--accent);
+    border: 1px solid rgba(168, 159, 255, 0.2);
+}
+
+.stacking-card:nth-child(1) .stacking-card__inner {
+    background: #161614;
+}
+
+.stacking-card:nth-child(2) .stacking-card__inner {
+    background: #191917;
+}
+
+.stacking-card:nth-child(3) .stacking-card__inner {
+    background: #1c1c19;
+}
+
+.stacking-card:nth-child(4) .stacking-card__inner {
+    background: #1f1f1c;
+}
+
+.stacking-card:nth-child(1) .stacking-card__visual {
+    background: rgba(168, 159, 255, 0.06);
+}
+
+.stacking-card:nth-child(2) .stacking-card__visual {
+    background: rgba(126, 200, 160, 0.06);
+}
+
+.stacking-card:nth-child(3) .stacking-card__visual {
+    background: rgba(168, 159, 255, 0.10);
+}
+
+.stacking-card:nth-child(4) .stacking-card__visual {
+    background: rgba(126, 200, 160, 0.10);
+}

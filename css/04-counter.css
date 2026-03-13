@@ -1,0 +1,90 @@
+/* =======================================
+   04 — @PROPERTY COUNTER
+========================================== */
+
+@property --num {
+   syntax: '<integer>';
+   initial-value: 0;
+   inherits: false;
+}
+
+.counter-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 24px;
+   margin: 32px 0;
+}
+
+.counter-card {
+   background: var(--surface);
+   border: 1px solid var(--border);
+   border-radius: 12px;
+   padding: 40px 32px;
+   text-align: center;
+}
+
+.counter-num {
+   font-size: clamp(3rem, 6vw, 5rem);
+   font-weight: 400;
+   letter-spacing: -.04em;
+   color: var(--accent);
+   line-height: 1;
+   margin-bottom: 12px;
+   animation: count-anim linear both;
+   animation-timeline: view(block);
+   animation-range: entry 20% cover 60%;
+   counter-reset: num var(--num);
+}
+
+.counter-num::after {
+   content: counter(num);
+}
+
+.counter-label {
+   font-family: var(--font-mono);
+   font-size: 13px;
+   color: var(--muted);
+   letter-spacing: .06em;
+}
+
+.counter-card:nth-child(1) .counter-num {
+   animation-name: count-to-115;
+}
+
+.counter-card:nth-child(2) .counter-num {
+   animation-name: count-to-115;
+}
+
+.counter-card:nth-child(3) .counter-num {
+   animation-name: count-to-110;
+}
+
+@keyframes count-to-115 {
+   from {
+      --num: 0;
+   }
+
+   to {
+      --num: 115;
+   }
+}
+
+/* @keyframes count-to-115 {
+   from {
+      --num: 0;
+   }
+
+   to {
+      --num: 115;
+   }
+} */
+
+@keyframes count-to-110 {
+   from {
+      --num: 0;
+   }
+
+   to {
+      --num: 110;
+   }
+}

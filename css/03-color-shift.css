@@ -1,0 +1,61 @@
+/* =======================================
+   03 — COLOR SHIFT
+========================================== */
+
+.color-shift-block {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 60px 48px;
+    margin: 32px 0;
+    text-align: center;
+    animation: color-shift linear both;
+    animation-timeline: view(block);
+    animation-range: entry 10% cover 60%;
+}
+
+@keyframes color-shift {
+    from {
+        background: var(--surface);
+        color: var(--muted);
+    }
+
+    to {
+        background: var(--accent-dim);
+        color: var(--text);
+    }
+}
+
+.color-shift-block .shift-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.color-shift-block .shift-body {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* animate font-colors */
+.color-shift-text {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    margin: 48px 0;
+    animation: text-color-shift linear both;
+    animation-timeline: view(block);
+    animation-range: entry 10% cover 60%;
+}
+
+@keyframes text-color-shift {
+    from {
+        color: var(--muted);
+    }
+
+    to {
+        color: var(--accent);
+    }
+}

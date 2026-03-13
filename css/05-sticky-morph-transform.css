@@ -1,0 +1,91 @@
+/* =======================================
+   05 — STICKY+TRANSFORM
+========================================== */
+
+.sticky-section {
+    position: relative;
+    height: 600px;
+    margin: 32px 0;
+}
+
+.sticky-el {
+    position: sticky;
+    top: 120px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    animation: sticky-morph linear both;
+    animation-timeline: scroll(root block);
+    animation-range: entry 30% exit 80%;
+}
+
+@keyframes sticky-morph {
+    from {
+        border-radius: 16px;
+        background: var(--surface);
+        padding: 48px;
+    }
+
+    to {
+        border-radius: 40px;
+        background: var(--accent-dim);
+        padding: 32px 48px;
+    }
+}
+
+.sticky-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid rgba(168, 159, 255, 0.3);
+    flex-shrink: 0;
+    animation: icon-spin linear both;
+    animation-timeline: scroll(root block);
+    animation-range: entry 30% exit 80%;
+}
+
+@keyframes icon-spin {
+    from {
+        transform: rotate(0deg);
+        border-radius: 50%;
+    }
+
+    to {
+        transform: rotate(180deg);
+        border-radius: 12px;
+    }
+}
+
+.sticky-text-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    animation: sticky-text linear both;
+    animation-timeline: scroll(root block);
+    animation-range: entry 30% exit 80%;
+}
+
+@keyframes sticky-text {
+    from {
+        color: var(--text);
+    }
+
+    to {
+        color: var(--accent);
+    }
+}
+
+.sticky-text-body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.sticky-scroll-space {
+    height: 300px;
+}

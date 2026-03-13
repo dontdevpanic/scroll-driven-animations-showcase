@@ -1,0 +1,112 @@
+/* =======================================
+   07 — SCROLL-TIMELINE-NAME (named)
+========================================== */
+
+.named-demo {
+    position: relative;
+    height: 500px;
+    overflow-y: scroll;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    scroll-timeline-name: --named-scroll;
+    scroll-timeline-axis: block;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-dark) var(--surface);
+    margin: 32px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+}
+
+.named-scroll-source {
+    padding: 24px;
+}
+
+.named-scroll-inner {
+    height: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.named-scroll-item {
+    background: var(--accent-dim);
+    border: 1px solid rgba(168, 159, 255, 0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.named-target-panel {
+    position: sticky;
+    top: 0;
+    padding: 32px 24px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 1px solid var(--border);
+}
+
+.named-bar-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.named-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    animation: named-progress linear;
+    animation-timeline: --named-scroll;
+}
+
+@keyframes named-progress {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+.named-color-box {
+    flex: 1;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    animation: named-color linear;
+    animation-timeline: --named-scroll;
+}
+
+@keyframes named-color {
+    from {
+        background: var(--surface-2);
+    }
+
+    to {
+        background: var(--accent-dim);
+    }
+}
+
+.named-demo:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.named-demo:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.nav-hint {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+}

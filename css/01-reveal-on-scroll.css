@@ -1,0 +1,186 @@
+/* =======================================
+   01 — REVEAL ON SCROLL 
+========================================== */
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(70px);
+    animation: anim-up linear both;
+    animation-timeline: view(block);
+    animation-range: entry 20% cover 45%;
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-90px);
+    animation: anim-left linear both;
+    animation-timeline: view(block);
+    animation-range: entry 20% cover 45%;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(90px);
+    animation: anim-right linear both;
+    animation-timeline: view(block);
+    animation-range: entry 20% cover 45%;
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.7);
+    animation: anim-scale linear both;
+    animation-timeline: view(block);
+    animation-range: entry 20% cover 50%;
+}
+
+.reveal-rotate {
+    opacity: 0;
+    transform: rotate(-10deg) translateY(60px);
+    animation: anim-rotate linear both;
+    animation-timeline: view(block);
+    animation-range: entry 20% cover 50%;
+}
+
+@keyframes anim-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes anim-left {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes anim-right {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes anim-scale {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes anim-rotate {
+    to {
+        opacity: 1;
+        transform: rotate(0deg) translateY(0);
+    }
+}
+
+
+/* ==== stagger grid ==== */
+
+.stagger-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+}
+
+.stagger-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(168, 159, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--accent);
+    opacity: 0;
+    transform: scale(0.7) translateY(30px);
+    animation: anim-scale linear both;
+    animation-timeline: view(block);
+}
+
+.stagger-item:nth-child(1) {
+    animation-range: entry 20% cover 45%;
+}
+
+.stagger-item:nth-child(2) {
+    animation-range: entry 30% cover 55%;
+}
+
+.stagger-item:nth-child(3) {
+    animation-range: entry 40% cover 65%;
+}
+
+.stagger-item:nth-child(4) {
+    animation-range: entry 50% cover 75%;
+}
+
+/* ==== word reveal ==== */
+
+.word-reveal {
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    margin: 48px 0;
+}
+
+.word-reveal span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: anim-up linear both;
+    animation-timeline: view(block);
+}
+
+.word-reveal span:nth-child(1) {
+    animation-range: entry 20% cover 36%;
+}
+
+.word-reveal span:nth-child(2) {
+    animation-range: entry 27% cover 43%;
+}
+
+.word-reveal span:nth-child(3) {
+    animation-range: entry 34% cover 50%;
+}
+
+.word-reveal span:nth-child(4) {
+    animation-range: entry 41% cover 57%;
+}
+
+.word-reveal span:nth-child(5) {
+    animation-range: entry 48% cover 64%;
+}
+
+.word-reveal span:nth-child(6) {
+    animation-range: entry 55% cover 71%;
+}
+
+.word-reveal span:nth-child(7) {
+    animation-range: entry 62% cover 78%;
+}
+
+.word-reveal span:nth-child(8) {
+    animation-range: entry 69% cover 85%;
+}
+
+/* ==== exit ==== */
+
+.exit-up {
+    animation: anim-exit linear both;
+    animation-timeline: view(block);
+    animation-range: exit 0% exit 30%;
+}
+
+@keyframes anim-exit {
+    to {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.95);
+    }
+}

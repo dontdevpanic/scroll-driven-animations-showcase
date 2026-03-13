@@ -1,0 +1,90 @@
+/* =======================================
+   02 — PARALLAX
+========================================== */
+
+.parallax-scene {
+    position: relative;
+    height: 500px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: visible;
+    margin: 32px 0;
+}
+
+.p-circle-lg {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid rgba(168, 159, 255, 0.15);
+    top: calc(50% - 140px);
+    left: calc(50% - 140px);
+    animation: p-slow linear both;
+    animation-timeline: scroll(root block);
+}
+
+.p-circle-md {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(168, 159, 255, 0.3);
+    border: 1px solid rgba(168, 159, 255, 0.35);
+    top: calc(50% - 80px);
+    left: calc(50% - 80px);
+    animation: p-mid linear both;
+    animation-timeline: scroll(root block);
+}
+
+.p-square {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    background: var(--accent);
+    top: calc(50% - 36px);
+    left: calc(50% - 36px);
+    animation: p-fast linear both;
+    animation-timeline: scroll(root block);
+}
+
+@keyframes p-slow {
+    from {
+        transform: translateY(-60px);
+    }
+
+    to {
+        transform: translateY(60px);
+    }
+}
+
+@keyframes p-mid {
+    from {
+        transform: translateY(-120px);
+    }
+
+    to {
+        transform: translateY(120px);
+    }
+}
+
+@keyframes p-fast {
+    from {
+        transform: translateY(-200px);
+    }
+
+    to {
+        transform: translateY(200px);
+    }
+}
+
+.parallax-label {
+    position: absolute;
+    bottom: 20px;
+    left: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+}
