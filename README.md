@@ -11,6 +11,8 @@ This is a showcase of native CSS scroll-driven animations using `animation-timel
 
 Part of the [DevPanicZone](https://github.com/dontdevpanic) series of vanilla CSS experiments.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-544caa)](https://dontdevpanic.github.io/scroll-driven-animations-showcase/)
+
 ---
 
 ## What's in here
@@ -18,12 +20,34 @@ Part of the [DevPanicZone](https://github.com/dontdevpanic) series of vanilla CS
 | # | Effect | Key property |
 |---|--------|-------------|
 | 01 | Reveal on scroll — fade, slide, scale, rotate, stagger, word-by-word | `animation-timeline: view(block)` |
-| 02 | Parallax — multiple layers at different speeds | `animation-timeline: scroll(root)` |
+| 02 | Parallax — multiple layers at different speeds | `animation-timeline: view(block)` |
 | 03 | Color shift — background and text color animate on scroll | `animation-timeline: view(block)` |
 | 04 | Counter — numbers count up without JS | `@property` + `counter-reset` |
-| 05 | Sticky + morph — element transforms while staying sticky | `animation-timeline: scroll(root)` |
+| 05 | Sticky + morph — element transforms while staying sticky | `animation-timeline: view(block)` |
 | 06 | Clip-path reveal — classic text wipe, CSS only | `clip-path: inset()` |
 | 07 | Named timeline — one scroll container drives another element | `scroll-timeline-name` |
+| 08 | Stacking cards — cards stack and scale as the next slides over | `view-timeline-name` + `exit-crossing` |
+
+---
+
+## File structure
+
+```
+scroll-driven-animations-showcase/
+├── index.html               (EN)
+├── index-de.html            (DE)
+├── README.md
+└── css/
+    ├── style.css
+    ├── 01-reveal-on-scroll.css
+    ├── 02-parallax.css
+    ├── 03-color-shift.css
+    ├── 04-counter.css
+    ├── 05-sticky-morph-transform.css
+    ├── 06-clip-path-reveal.css
+    ├── 07-scroll-timeline-name.css
+    └── 08-stacking-cards.css
+```
 
 ---
 
@@ -36,7 +60,7 @@ The whole thing boils down to two new CSS properties:
   opacity: 0;
   transform: translateY(70px);
   animation: fade-up linear both;
-  animation-timeline: view(block);   /* ties animation to scroll position */
+  animation-timeline: view(block);        /* ties animation to scroll position */
   animation-range: entry 20% cover 45%;  /* when in the scroll timeline to run */
 }
 
@@ -50,6 +74,12 @@ The whole thing boils down to two new CSS properties:
 `animation-range` — controls *which slice* of the scroll journey runs the animation. `entry` = element entering viewport, `cover` = element fully visible, `exit` = element leaving. The percentages fine-tune exactly when within that phase the animation runs.
 
 No class toggling, no scroll listeners. Assign the class directly to the element, done.
+
+---
+
+## Navigation
+
+Both pages include a numbered dropdown menu (MENU button in the nav) for jumping directly to any section. The nav also includes a DE/EN language switcher and a GitHub link.
 
 ---
 
@@ -133,6 +163,8 @@ Ein Showcase nativer CSS Scroll-driven Animations mit `animation-timeline`. Jede
 
 Teil der [DevPanicZone](https://github.com/dontdevpanic) Vanilla-CSS-Experimentreihe.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-544caa)](https://dontdevpanic.github.io/scroll-driven-animations-showcase/)
+
 ---
 
 ## Was ist drin
@@ -140,12 +172,34 @@ Teil der [DevPanicZone](https://github.com/dontdevpanic) Vanilla-CSS-Experimentr
 | # | Effekt | Wichtigste Property |
 |---|--------|---------------------|
 | 01 | Reveal on scroll — fade, slide, scale, rotate, stagger, Wort für Wort | `animation-timeline: view(block)` |
-| 02 | Parallax — mehrere Ebenen mit unterschiedlichen Geschwindigkeiten | `animation-timeline: scroll(root)` |
+| 02 | Parallax — mehrere Ebenen mit unterschiedlichen Geschwindigkeiten | `animation-timeline: view(block)` |
 | 03 | Color shift — Hintergrund- und Textfarbe animieren beim Scrollen | `animation-timeline: view(block)` |
 | 04 | Counter — Zahlen zählen hoch, ohne JS | `@property` + `counter-reset` |
-| 05 | Sticky + morph — Element transformiert sich während es sticky bleibt | `animation-timeline: scroll(root)` |
+| 05 | Sticky + morph — Element transformiert sich während es sticky bleibt | `animation-timeline: view(block)` |
 | 06 | Clip-path reveal — klassischer Text-Wipe, nur CSS | `clip-path: inset()` |
 | 07 | Named timeline — ein Scroll-Container steuert ein anderes Element | `scroll-timeline-name` |
+| 08 | Stacking cards — Karten stapeln und skalieren wenn die nächste drüber scrollt | `view-timeline-name` + `exit-crossing` |
+
+---
+
+## Dateistruktur
+
+```
+scroll-driven-animations-showcase/
+├── index.html               (EN)
+├── index-de.html            (DE)
+├── README.md
+└── css/
+    ├── style.css
+    ├── 01-reveal-on-scroll.css
+    ├── 02-parallax.css
+    ├── 03-color-shift.css
+    ├── 04-counter.css
+    ├── 05-sticky-morph-transform.css
+    ├── 06-clip-path-reveal.css
+    ├── 07-scroll-timeline-name.css
+    └── 08-stacking-cards.css
+```
 
 ---
 
@@ -172,6 +226,12 @@ Das Ganze läuft auf zwei neuen CSS-Properties hinaus:
 `animation-range` — steuert *welcher Ausschnitt* der Scroll-Strecke die Animation abdeckt. `entry` = Element kommt rein, `cover` = Element vollständig sichtbar, `exit` = Element verlässt den Viewport. Die Prozentwerte bestimmen genau wann innerhalb dieser Phase die Animation läuft.
 
 Kein Klassen-Toggling, keine Scroll-Listener. Klasse direkt aufs Element, fertig.
+
+---
+
+## Navigation
+
+Beide Seiten haben ein nummeriertes Dropdown-Menü (MENU-Button im Nav) um direkt zu einer Section zu springen. Der Nav enthält außerdem einen DE/EN-Sprachumschalter und einen GitHub-Link.
 
 ---
 
