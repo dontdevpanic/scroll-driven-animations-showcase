@@ -39,6 +39,31 @@ body {
     line-height: 1.75;
 }
 
+a {
+    color: var(--accent-dark);
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+code {
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 4px;
+    background-color: var(--surface);
+}
+
+small {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    margin-bottom: 8px;
+    display: block;
+}
+
 /* =======================================
    PROGRESS BAR — scroll()
 ========================================== */
@@ -512,7 +537,6 @@ footer {
     .reveal-rotate,
     .stagger-item,
     .word-reveal span,
-    .clip-reveal,
     .clip-reveal-block,
     .clip-big-text,
     .stacking-card__inner {

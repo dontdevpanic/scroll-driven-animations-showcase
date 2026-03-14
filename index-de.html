@@ -134,20 +134,21 @@
                 <div class="code-wrap">
                     <pre class="code-block" tabindex="0"><span class="c">/* das ist der komplette Code für alle fünf Varianten */</span>
 .<span class="p">reveal-up</span> {
-  <span class="p">opacity</span>: <span class="v">0</span>;
-  <span class="p">transform</span>: <span class="v">translateY(70px)</span>;
-  <span class="p">animation</span>: <span class="v">anim-up linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-  <span class="p">animation-range</span>: <span class="v">entry 20% cover 45%</span>;
+    <span class="p">opacity</span>: <span class="v">0</span>;
+    <span class="p">transform</span>: <span class="v">translateY(70px)</span>;
+    <span class="p">animation</span>: <span class="v">anim-up linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 20% cover 45%</span>;
 }
 
 @<span class="p">keyframes</span> <span class="s">anim-up</span> {
-  to { <span class="p">opacity</span>: <span class="v">1</span>; <span class="p">transform</span>: <span class="v">translateY(0)</span>; }
+    to { <span class="p">opacity</span>: <span class="v">1</span>; <span class="p">transform</span>: <span
+    class="v">translateY(0)</span>; }
 }
 
-<span class="c">/* slide-left: nur translateX(-90px) → 0  */</span>
-<span class="c">/* scale:      nur scale(0.7) → scale(1)  */</span>
-<span class="c">/* rotate:     rotate(-10deg) + translateY */</span></pre>
+<span class="c">/* slide-left: translateX(-90px) → 0, range entry 20% cover 45% */</span>
+<span class="c">/* scale: scale(0.7) → scale(1), range entry 20% cover 50% */</span>
+<span class="c">/* rotate: rotate(-10deg) + translateY(60px) → 0 */</span></pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
 
@@ -231,16 +232,16 @@
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0"><span class="c">/* exit animation */</span>
 .<span class="p">exit-up</span> {
-  <span class="p">animation</span>: <span class="v">anim-exit linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-  <span class="p">animation-range</span>: <span class="v">exit 0% exit 70%</span>;
+    <span class="p">animation</span>: <span class="v">anim-exit linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">exit 0% exit 30%</span>;
 }
 
 @<span class="p">keyframes</span> <span class="s">anim-exit</span> {
-  to {
-    <span class="p">opacity</span>: <span class="v">0</span>;
-    <span class="p">transform</span>: <span class="v">translateY(-60px) scale(0.95)</span>;
-  }
+    to {
+        <span class="p">opacity</span>: <span class="v">0</span>;
+        <span class="p">transform</span>: <span class="v">translateY(-60px) scale(0.95)</span>;
+    }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -261,7 +262,7 @@
                     <div class="p-circle-lg"></div>
                     <div class="p-circle-md"></div>
                     <div class="p-square"></div>
-                    <p class="parallax-label">drei Ebenen — ±80px / ±160px / ±260px</p>
+                    <p class="parallax-label">drei Ebenen — ±80px / ±100px / ±120px</p>
                 </div>
 
                 <div class="code-wrap reveal-up">
@@ -269,8 +270,8 @@
 .<span class="p">p-circle-lg</span>,
 .<span class="p">p-circle-md</span>,
 .<span class="p">p-square</span> {
-    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-    <span class="p">animation-range</span>: <span class="v">entry 0% exit 100%</span>;
+<span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+<span class="p">animation-range</span>: <span class="v">entry 0% exit 100%</span>;
 }
 
 .<span class="p">p-circle-lg</span> { <span class="p">animation</span>: <span class="v">p-slow linear both</span>; }
@@ -278,18 +279,18 @@
 .<span class="p">p-square</span> { <span class="p">animation</span>: <span class="v">p-fast linear both</span>; }
 
 @<span class="p">keyframes</span> <span class="s">p-slow</span> {
-    from { <span class="p">transform</span>: <span class="v">translateY(-80px)</span>; }
-    to   { <span class="p">transform</span>: <span class="v">translateY(80px)</span>; }
+from { <span class="p">transform</span>: <span class="v">translateY(-80px)</span>; }
+to { <span class="p">transform</span>: <span class="v">translateY(80px)</span>; }
 }
 
 @<span class="p">keyframes</span> <span class="s">p-mid</span> {
-    from { <span class="p">transform</span>: <span class="v">translateY(-100px)</span>; }
-    to   { <span class="p">transform</span>: <span class="v">translateY(100px)</span>; }
+from { <span class="p">transform</span>: <span class="v">translateY(-100px)</span>; }
+to { <span class="p">transform</span>: <span class="v">translateY(100px)</span>; }
 }
 
 @<span class="p">keyframes</span> <span class="s">p-fast</span> {
-    from { <span class="p">transform</span>: <span class="v">translateY(-120px)</span>; }
-    to   { <span class="p">transform</span>: <span class="v">translateY(120px)</span>; }
+from { <span class="p">transform</span>: <span class="v">translateY(-120px)</span>; }
+to { <span class="p">transform</span>: <span class="v">translateY(120px)</span>; }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -311,27 +312,42 @@
                         kein Klassenwechsel.</p>
                 </div>
 
-                <p class="color-shift-text">Scroll animiert Farben, nicht nur Transforms.</p>
-
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0"><span class="c">/* background und color direkt animieren */</span>
 .<span class="p">color-shift-block</span> {
-  <span class="p">animation</span>: <span class="v">color-shift linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-  <span class="p">animation-range</span>: <span class="v">entry 10% cover 60%</span>;
+    <span class="p">animation</span>: <span class="v">color-shift linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 10% cover 60%</span>;
 }
 
 @<span class="p">keyframes</span> <span class="s">color-shift</span> {
-  from {
-    <span class="p">background</span>: <span class="v">var(--surface)</span>;
-    <span class="p">color</span>: <span class="v">var(--muted)</span>;
-  }
-  to {
-    <span class="p">background</span>: <span class="v">var(--accent-dim)</span>;
-    <span class="p">color</span>: <span class="v">var(--text)</span>;
-  }
+    from {
+<span class="p">background</span>: <span class="v">var(--surface)</span>;
+<span class="p">color</span>: <span class="v">var(--muted)</span>;
+}
+    to {
+        <span class="p">background</span>: <span class="v">var(--accent-dim)</span>;
+        <span class="p">color</span>: <span class="v">var(--text)</span>;
+    }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
+                </div>
+
+                <p class="color-shift-text">Scroll animates colors, not just transforms.</p>
+
+                <div class="code-wrap reveal-up">
+                    <pre class="code-block" tabindex="0"><span class="c">/* text color shift */</span>
+.<span class="p">color-shift-text</span> {
+    <span class="p">animation</span>: <span class="v">text-color-shift linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 10% cover 60%</span>;
+}
+
+@<span class="p">keyframes</span> <span class="s">text-color-shift</span> {
+    from { <span class="p">color</span>: <span class="v">var(--muted)</span>; }
+    to   { <span class="p">color</span>: <span class="v">var(--accent)</span>; }
+}</pre>
+                    <button class="copy-btn" aria-label="Copy code">copy</button>
                 </div>
             </section>
 
@@ -363,25 +379,37 @@
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0"><span class="c">/* @property macht integer animierbar */</span>
 @<span class="p">property</span> <span class="s">--num</span> {
-  <span class="p">syntax</span>: <span class="v">'&lt;integer&gt;'</span>;
-  <span class="p">initial-value</span>: <span class="v">0</span>;
-  <span class="p">inherits</span>: <span class="v">false</span>;
+    <span class="p">syntax</span>: <span class="v">'&lt;integer&gt;'</span>;
+    <span class="p">initial-value</span>: <span class="v">0</span>;
+    <span class="p">inherits</span>: <span class="v">false</span>;
 }
 
 .<span class="p">counter-num</span> {
-  <span class="p">animation</span>: <span class="v">count-to-42 linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-  <span class="p">animation-range</span>: <span class="v">entry 20% cover 60%</span>;
-  <span class="p">counter-reset</span>: <span class="v">num var(--num)</span>;
+    <span class="p">animation</span>: <span class="v">count-anim linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 20% cover 60%</span>;
+    <span class="p">counter-reset</span>: <span class="v">num var(--num)</span>;
 }
 
 .<span class="p">counter-num</span>::after {
-  <span class="p">content</span>: <span class="v">counter(num)</span>;
+    <span class="p">content</span>: <span class="v">counter(num)</span>;
 }
 
-@<span class="p">keyframes</span> <span class="s">count-to-42</span> {
-  from { <span class="p">--num</span>: <span class="v">0</span>; }
-  to   { <span class="p">--num</span>: <span class="v">42</span>; }
+<span class="c">/* override animation-name per card */</span>
+.<span class="p">counter-card</span>:nth-child(1) .<span class="p">counter-num</span>,
+.<span class="p">counter-card</span>:nth-child(2) .<span class="p">counter-num</span> { <span
+    class="p">animation-name</span>: <span class="v">count-to-115</span>; }
+.<span class="p">counter-card</span>:nth-child(3) .<span class="p">counter-num</span> { <span
+    class="p">animation-name</span>: <span class="v">count-to-110</span>; }
+
+@<span class="p">keyframes</span> <span class="s">count-to-115</span> {
+    from { <span class="p">--num</span>: <span class="v">0</span>; }
+    to { <span class="p">--num</span>: <span class="v">115</span>; }
+}
+
+@<span class="p">keyframes</span> <span class="s">count-to-110</span> {
+    from { <span class="p">--num</span>: <span class="v">0</span>; }
+    to { <span class="p">--num</span>: <span class="v">110</span>; }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -393,8 +421,9 @@
                 <h2 class="section-title">Sticky + transform</h2>
                 <p class="section-body">
                     Das Element bleibt sticky — und transformiert sich dabei.
-                    Die Animation läuft auf <code>scroll(root block)</code>, nicht auf <code>view()</code>,
-                    damit sie über die gesamte Seiten-Scroll-Strecke gesteuert wird.
+                    Die Animation läuft auf <code>view(block)</code>,
+                    an die
+                    eigene Scrollposition des Elements im Viewport gebunden.
                 </p>
 
                 <div class="sticky-section">
@@ -410,18 +439,42 @@
                 </div>
 
                 <div class="code-wrap reveal-up">
-                    <pre class="code-block" tabindex="0"><span class="c">/* sticky + scroll(root) */</span>
+                    <pre class="code-block" tabindex="0"><span class="c">/* sticky + view(block) */</span>
 .<span class="p">sticky-el</span> {
-  <span class="p">position</span>: <span class="v">sticky</span>;
-  <span class="p">top</span>: <span class="v">120px</span>;
-  <span class="p">animation</span>: <span class="v">sticky-morph linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">scroll(root block)</span>;
-  <span class="p">animation-range</span>: <span class="v">entry 30% exit 80%</span>;
+    <span class="p">position</span>: <span class="v">sticky</span>;
+    <span class="p">top</span>: <span class="v">120px</span>;
+    <span class="p">animation</span>: <span class="v">sticky-morph linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 0% exit 100%</span>;
 }
 
 @<span class="p">keyframes</span> <span class="s">sticky-morph</span> {
-  from { <span class="p">border-radius</span>: <span class="v">16px</span>; <span class="p">background</span>: <span class="v">var(--surface)</span>; }
-  to   { <span class="p">border-radius</span>: <span class="v">40px</span>; <span class="p">background</span>: <span class="v">var(--accent-dim)</span>; }
+    from { <span class="p">border-radius</span>: <span class="v">16px</span>; <span class="p">background</span>: <span
+        class="v">var(--surface)</span>; <span class="p">padding</span>: <span class="v">48px</span>; }
+    to { <span class="p">border-radius</span>: <span class="v">40px</span>; <span class="p">background</span>: <span
+        class="v">var(--accent-dim)</span>; <span class="p">padding</span>: <span class="v">32px 48px</span>; }
+}
+
+.<span class="p">sticky-icon</span> {
+    <span class="p">animation</span>: <span class="v">icon-spin linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 0% exit 80%</span>;
+}
+
+@<span class="p">keyframes</span> <span class="s">icon-spin</span> {
+    from { <span class="p">transform</span>: <span class="v">rotate(0deg)</span>; <span class="p">border-radius</span>: <span class="v">50%</span>; }
+    to { <span class="p">transform</span>: <span class="v">rotate(180deg)</span>; <span class="p">border-radius</span>: <span class="v">12px</span>; }
+}
+
+.<span class="p">sticky-text-title</span> {
+    <span class="p">animation</span>: <span class="v">sticky-text linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 30% exit 80%</span>;
+}
+
+@<span class="p">keyframes</span> <span class="s">sticky-text</span> {
+    from { <span class="p">color</span>: <span class="v">var(--text)</span>; }
+    to { <span class="p">color</span>: <span class="v">var(--accent)</span>; }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -448,15 +501,16 @@
 
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0"><span class="c">/* clip-path wipe */</span>
-.<span class="p">clip-reveal</span> {
-  <span class="p">clip-path</span>: <span class="v">inset(0 100% 0 0)</span>;
-  <span class="p">animation</span>: <span class="v">clip-wipe linear both</span>;
-  <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
-  <span class="p">animation-range</span>: <span class="v">entry 15% cover 55%</span>;
+.<span class="p">clip-reveal-block</span> {
+    <span class="p">clip-path</span>: <span class="v">inset(0 100% 0 0)</span>;
+    <span class="p">animation</span>: <span class="v">clip-wipe linear both</span>;
+    <span class="p">animation-timeline</span>: <span class="v">view(block)</span>;
+    <span class="p">animation-range</span>: <span class="v">entry 15% cover 55%</span>;
 }
 
+<span class="c">/* Selbes für .clip-big-text — range entry 15% cover 60% */</span>
 @<span class="p">keyframes</span> <span class="s">clip-wipe</span> {
-  to { <span class="p">clip-path</span>: <span class="v">inset(0 0% 0 0)</span>; }
+    to { <span class="p">clip-path</span>: <span class="v">inset(0 0% 0 0)</span>; }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -496,21 +550,21 @@
 
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0"><span class="c">/* quelle: scrollbarer container bekommt namen */</span>
-.<span class="p">scroll-source</span> {
-  <span class="p">overflow-y</span>: <span class="v">scroll</span>;
-  <span class="p">scroll-timeline-name</span>: <span class="v">--sidebar-scroll</span>;
-  <span class="p">scroll-timeline-axis</span>: <span class="v">block</span>;
+.<span class="p">named-demo</span> {
+    <span class="p">overflow-y</span>: <span class="v">scroll</span>;
+    <span class="p">scroll-timeline-name</span>: <span class="v">--named-scroll</span>;
+    <span class="p">scroll-timeline-axis</span>: <span class="v">block</span>;
 }
 
-<span class="c">/* ziel: abonniert diesen namen */</span>
-.<span class="p">bar-fill</span> {
-  <span class="p">animation</span>: <span class="v">bar-progress linear</span>;
-  <span class="p">animation-timeline</span>: <span class="v">--sidebar-scroll</span>;
+<span class="c">/* target: subscribes to that name */</span>
+.<span class="p">named-bar-fill</span> {
+    <span class="p">animation</span>: <span class="v">named-progress linear</span>;
+    <span class="p">animation-timeline</span>: <span class="v">--named-scroll</span>;
 }
 
-@<span class="p">keyframes</span> <span class="s">bar-progress</span> {
-  from { <span class="p">width</span>: <span class="v">0%</span>; }
-  to   { <span class="p">width</span>: <span class="v">100%</span>; }
+@<span class="p">keyframes</span> <span class="s">named-progress</span> {
+    from { <span class="p">width</span>: <span class="v">0%</span>; }
+    to { <span class="p">width</span>: <span class="v">100%</span>; }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -587,33 +641,39 @@
 
                 <div class="code-wrap">
                     <pre class="code-block" tabindex="0"><span class="c">/* 1 — Liste bekommt den named timeline */</span>
-#<span class="p">cards</span> {
+#<span class="p">stacking-cards-demo</span> {
     --<span class="p">numcards</span>: <span class="v">4</span>;
-    <span class="p">view-timeline-name</span>: <span class="v">--cards-scroll</span>;
+    <span class="p">view-timeline-name</span>: <span class="v">--cards-element-scrolls-in-body</span>;
     <span class="p">view-timeline-axis</span>: <span class="v">block</span>;
 }
 
-<span class="c">/* 2 — jede Karte: sticky + index-Berechnung */</span>
-.<span class="p">card</span> {
+<span class="c">/* 2 — each card: sticky + index calculation */</span>
+.<span class="p">stacking-card</span> {
     --<span class="p">index0</span>: <span class="v">calc(var(--index) - 1)</span>;
     --<span class="p">reverse-index</span>: <span class="v">calc(var(--numcards) - var(--index0))</span>;
     <span class="p">position</span>: <span class="v">sticky</span>;
-    <span class="p">top</span>: <span class="v">100px</span>;
 }
 
-<span class="c">/* 3 — inner: range und scale aus index berechnen */</span>
-.<span class="p">card__inner</span> {
-    --<span class="p">start-range</span>: <span class="v">calc(var(--index0) / var(--numcards) * 100%)</span>;
-    --<span class="p">end-range</span>:   <span class="v">calc(var(--index)  / var(--numcards) * 100%)</span>;
+<span class="c">/* stagger top offset so cards peek out beneath each other */</span>
+.<span class="p">stacking-card</span>:nth-child(1) { <span class="p">top</span>: <span class="v">100px</span>; }
+.<span class="p">stacking-card</span>:nth-child(2) { <span class="p">top</span>: <span class="v">110px</span>; }
+.<span class="p">stacking-card</span>:nth-child(3) { <span class="p">top</span>: <span class="v">120px</span>; }
+.<span class="p">stacking-card</span>:nth-child(4) { <span class="p">top</span>: <span class="v">130px</span>; }
 
-    <span class="p">animation</span>: <span class="v">card-scale linear forwards</span>;
-    <span class="p">animation-timeline</span>: <span class="v">--cards-scroll</span>;
-    <span class="p">animation-range</span>: <span class="v">exit-crossing var(--start-range) exit-crossing var(--end-range)</span>;
+<span class="c">/* 3 — inner: calculate range and scale from index */</span>
+.<span class="p">stacking-card__inner</span> {
+    --<span class="p">start-range</span>: <span class="v">calc(var(--index0) / var(--numcards) * 100%)</span>;
+    --<span class="p">end-range</span>: <span class="v">calc(var(--index) / var(--numcards) * 100%)</span>;
+
+<span class="p">animation</span>: <span class="v">card-scale linear forwards</span>;
+<span class="p">animation-timeline</span>: <span class="v">--cards-element-scrolls-in-body</span>;
+<span class="p">animation-range</span>: <span class="v">exit-crossing var(--start-range) exit-crossing
+    var(--end-range)</span>;
 }
 
 @<span class="p">keyframes</span> <span class="s">card-scale</span> {
     to {
-    <span class="p">transform</span>: <span class="v">scale(calc(1.05 - calc(0.05 * var(--reverse-index))))</span>;
+        <span class="p">transform</span>: <span class="v">scale(calc(1.05 - calc(0.05 * var(--reverse-index))))</span>;
     }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
@@ -621,11 +681,17 @@
 
                 <div class="code-wrap">
                     <pre class="code-block" tabindex="0"><span class="c">/* HTML: --index direkt am Element */</span>
-&lt;<span class="p">ul</span> <span class="p">id</span>=<span class="v">"cards"</span>&gt;
-    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"card"</span> <span class="p">style</span>=<span class="v">"--index: 1"</span>&gt;...&lt;/<span class="p">li</span>&gt;
-    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"card"</span> <span class="p">style</span>=<span class="v">"--index: 2"</span>&gt;...&lt;/<span class="p">li</span>&gt;
-    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"card"</span> <span class="p">style</span>=<span class="v">"--index: 3"</span>&gt;...&lt;/<span class="p">li</span>&gt;
-    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"card"</span> <span class="p">style</span>=<span class="v">"--index: 4"</span>&gt;...&lt;/<span class="p">li</span>&gt;
+&lt;<span class="p">ul</span> <span class="p">id</span>=<span class="v">"stacking-cards-demo"</span>&gt;
+    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"stacking-card"</span> <span
+        class="p">style</span>=<span class="v">"--index: 1"</span>&gt;...&lt;/<span class="p">li</span>&gt;
+    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"stacking-card"</span> <span
+        class="p">style</span>=<span class="v">"--index: 2"</span>&gt;...&lt;/<span class="p">li</span>&gt;
+    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"stacking-card"</span> <span
+        class="p">style</span>=<span class="v">"--index: 3"</span>&gt;...&lt;/<span class="p">li</span>&gt;
+    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"stacking-card"</span> <span
+        class="p">style</span>=<span class="v">"--index: 4"</span>&gt;...&lt;/<span class="p">li</span>&gt;
+    &lt;<span class="p">li</span> <span class="p">class</span>=<span class="v">"scroll-space"</span> <span
+        class="p">aria-hidden</span>=<span class="v">"true"</span>&gt;&lt;/<span class="p">li</span>&gt;
 &lt;/<span class="p">ul</span>&gt;</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
@@ -652,20 +718,37 @@
 
                 <div class="code-wrap reveal-up">
                     <pre class="code-block" tabindex="0">@<span class="p">media</span> (<span class="p">prefers-reduced-motion</span>: <span class="v">reduce</span>) {
-  .<span class="p">reveal-up</span>,
-  .<span class="p">reveal-left</span>,
-  .<span class="p">reveal-right</span>,
-  .<span class="p">reveal-scale</span>,
-  .<span class="p">reveal-rotate</span>,
-  .<span class="p">stagger-item</span>,
-  .<span class="p">word-reveal</span> <span class="p">span</span>,
-  .<span class="p">clip-reveal</span>,
-  .<span class="p">clip-reveal-block</span> {
-    <span class="p">animation</span>: <span class="v">none</span>;
-    <span class="p">opacity</span>: <span class="v">1</span>;
-    <span class="p">transform</span>: <span class="v">none</span>;
-    <span class="p">clip-path</span>: <span class="v">none</span>;
-  }
+        .<span class="p">reveal-up</span>,
+        .<span class="p">reveal-left</span>,
+        .<span class="p">reveal-right</span>,
+        .<span class="p">reveal-scale</span>,
+        .<span class="p">reveal-rotate</span>,
+        .<span class="p">stagger-item</span>,
+        .<span class="p">word-reveal</span> <span class="p">span</span>,
+        .<span class="p">clip-reveal-block</span>,
+        .<span class="p">clip-big-text</span>,
+        .<span class="p">stacking-card__inner</span> {
+            <span class="p">animation</span>: <span class="v">none</span>;
+            <span class="p">opacity</span>: <span class="v">1</span>;
+            <span class="p">transform</span>: <span class="v">none</span>;
+            <span class="p">clip-path</span>: <span class="v">none</span>;
+    }
+
+        .<span class="p">exit-up</span>,
+        .<span class="p">color-shift-block</span>,
+        .<span class="p">color-shift-text</span>,
+        .<span class="p">counter-num</span>,
+        .<span class="p">sticky-el</span>,
+        .<span class="p">sticky-icon</span>,
+        .<span class="p">sticky-text-title</span>,
+        .<span class="p">named-bar-fill</span>,
+        .<span class="p">named-color-box</span>,
+        .<span class="p">p-circle-lg</span>,
+        .<span class="p">p-circle-md</span>,
+        .<span class="p">p-square</span>,
+        .<span class="p">progress-bar</span> {
+            <span class="p">animation</span>: <span class="v">none</span>;
+    }
 }</pre>
                     <button class="copy-btn" aria-label="Code kopieren">kopieren</button>
                 </div>
