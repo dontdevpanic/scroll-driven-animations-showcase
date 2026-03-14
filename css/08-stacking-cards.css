@@ -2,19 +2,19 @@
    08 — STACKING CARDS
 ========================================== */
 
-#stacking-cards {
+#stacking-cards-demo {
     --numcards: 4;
     list-style: none;
     display: grid;
     grid-template-rows: repeat(var(--numcards), 1fr);
     gap: 1.5rem;
 
-    /* named timeline - die ganze Liste scrollt den View */
+    /* named timeline — the whole list scrolls the view */
     view-timeline-name: --cards-element-scrolls-in-body;
     view-timeline-axis: block;
 }
 
-/* jede Karte braucht --index (gesetzt per inline style) */
+/* each card needs --index (set via inline style) */
 .stacking-card {
     --index0: calc(var(--index) - 1);
     --reverse-index: calc(var(--numcards) - var(--index0));
@@ -22,7 +22,7 @@
 
     position: sticky;
     top: 100px;
-    /* unterhalb nav */
+    /* below nav */
 }
 
 .stacking-card__inner {
@@ -36,7 +36,7 @@
     align-items: center;
     min-height: 340px;
 
-    /* jede Karte liegt etwas höher als die davor */
+    /* each card scales down slightly as the next one slides over it */
     transform-origin: 50% 0%;
 
     --start-range: calc(var(--index0) / var(--numcards) * 100%);
@@ -50,6 +50,7 @@
 @keyframes card-scale {
     to {
         transform: scale(calc(1.05 - calc(0.05 * var(--reverse-index))));
+        /* transform: scale(calc(1 - calc(0.06 * var(--reverse-index0)))); */
     }
 }
 
@@ -91,6 +92,22 @@
     font-size: 48px;
     color: var(--accent);
     border: 1px solid rgba(168, 159, 255, 0.2);
+}
+
+.stacking-card:nth-child(1) {
+    top: 100px;
+}
+
+.stacking-card:nth-child(2) {
+    top: 110px;
+}
+
+.stacking-card:nth-child(3) {
+    top: 120px;
+}
+
+.stacking-card:nth-child(4) {
+    top: 130px;
 }
 
 .stacking-card:nth-child(1) .stacking-card__inner {

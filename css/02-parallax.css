@@ -4,7 +4,7 @@
 
 .parallax-scene {
     position: relative;
-    height: 500px;
+    height: 600px;
     border-radius: 16px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -22,7 +22,8 @@
     top: calc(50% - 140px);
     left: calc(50% - 140px);
     animation: p-slow linear both;
-    animation-timeline: scroll(root block);
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
 }
 
 .p-circle-md {
@@ -35,7 +36,8 @@
     top: calc(50% - 80px);
     left: calc(50% - 80px);
     animation: p-mid linear both;
-    animation-timeline: scroll(root block);
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
 }
 
 .p-square {
@@ -47,36 +49,40 @@
     top: calc(50% - 36px);
     left: calc(50% - 36px);
     animation: p-fast linear both;
-    animation-timeline: scroll(root block);
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
 }
 
+/* outer circle */
 @keyframes p-slow {
     from {
-        transform: translateY(-60px);
+        transform: translateY(-80px);
     }
 
     to {
-        transform: translateY(60px);
+        transform: translateY(80px);
     }
 }
 
+/* inner circle */
 @keyframes p-mid {
+    from {
+        transform: translateY(-100px);
+    }
+
+    to {
+        transform: translateY(100px);
+    }
+}
+
+/* square */
+@keyframes p-fast {
     from {
         transform: translateY(-120px);
     }
 
     to {
         transform: translateY(120px);
-    }
-}
-
-@keyframes p-fast {
-    from {
-        transform: translateY(-200px);
-    }
-
-    to {
-        transform: translateY(200px);
     }
 }
 

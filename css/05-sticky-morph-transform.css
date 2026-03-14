@@ -19,8 +19,9 @@
     align-items: center;
     gap: 40px;
     animation: sticky-morph linear both;
-    animation-timeline: scroll(root block);
-    animation-range: entry 30% exit 80%;
+    /* animation-timeline: scroll(root block); */
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
 }
 
 @keyframes sticky-morph {
@@ -45,8 +46,9 @@
     border: 1px solid rgba(168, 159, 255, 0.3);
     flex-shrink: 0;
     animation: icon-spin linear both;
-    animation-timeline: scroll(root block);
-    animation-range: entry 30% exit 80%;
+    /* animation-timeline: scroll(root block); */
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 80%;
 }
 
 @keyframes icon-spin {

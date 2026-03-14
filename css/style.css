@@ -97,6 +97,121 @@ body {
     color: var(--muted);
 }
 
+/* nav-right: github + lang switcher */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-github {
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    transition: color .2s;
+}
+
+.nav-github:hover {
+    color: var(--text);
+}
+
+.nav-lang {
+    display: flex;
+    gap: 6px;
+}
+
+.nav-lang-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    padding: 4px 8px;
+    border: 1px solid var(--border-mid);
+    border-radius: 4px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s, border-color .2s;
+}
+
+.nav-lang-btn:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.nav-lang-btn--active {
+    color: var(--text);
+    border-color: var(--border-mid);
+    background-color: var(--surface-2);
+}
+
+/* nav menu button */
+.nav-menu-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    padding: 8px;
+    border: 1px solid var(--border-mid);
+    border-radius: 4px;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+}
+
+.nav-menu-btn:hover,
+.nav-menu-btn[aria-expanded="true"] {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+/* ── dropdown ── */
+.nav-dropdown {
+    position: fixed;
+    top: 56px;
+    /* nav height */
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border-mid);
+    border-radius: 8px;
+    padding: 8px;
+    z-index: 90;
+    min-width: 240px;
+
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+}
+
+.nav-dropdown.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .15s, background .15s;
+}
+
+.nav-dropdown-item:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.nav-dropdown-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 20px;
+}
+
 /* =======================================
    LAYOUT
 ========================================== */
@@ -107,12 +222,12 @@ main {
     padding: 160px 48px 180px;
 }
 
-.section {
+section {
     padding: 120px 0;
     border-bottom: 1px solid var(--border);
 }
 
-.section:last-child {
+section:last-child {
     border-bottom: none;
 }
 
@@ -353,7 +468,6 @@ main {
 
 #toGithub {
     bottom: 92px;
-    /* 36px + 48px + 8px Abstand */
     display: flex;
     opacity: 1;
     pointer-events: all;
