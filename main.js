@@ -1,6 +1,3 @@
-
-
-
 const toTop = document.getElementById('toTop');
 
 window.addEventListener('scroll', () => {
@@ -25,6 +22,7 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
     });
 });
 
+// MENU
 const menuBtn = document.getElementById('menuBtn');
 const navMenu = document.getElementById('navMenu');
 
@@ -32,22 +30,23 @@ menuBtn.addEventListener('click', () => {
     const isOpen = navMenu.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', isOpen);
     navMenu.setAttribute('aria-hidden', !isOpen);
+    navMenu.toggleAttribute('inert', !isOpen);
 });
 
-// close by click on link
 navMenu.querySelectorAll('.nav-dropdown-item').forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('is-open');
         menuBtn.setAttribute('aria-expanded', 'false');
         navMenu.setAttribute('aria-hidden', 'true');
+        navMenu.setAttribute('inert', '');
     });
 });
 
-// close by click
 document.addEventListener('click', (e) => {
     if (!menuBtn.contains(e.target) && !navMenu.contains(e.target)) {
         navMenu.classList.remove('is-open');
         menuBtn.setAttribute('aria-expanded', 'false');
         navMenu.setAttribute('aria-hidden', 'true');
+        navMenu.setAttribute('inert', '');
     }
 });
